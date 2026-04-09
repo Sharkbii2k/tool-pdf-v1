@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PDF A4 to ZIP</title>
+  <meta name="theme-color" content="#0f172a">
+  <link rel="apple-touch-icon" href="/static/icons/icon-180.png">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <main class="phone-shell">
+    <section class="hero-card">
+      <div class="badge">PDF A4 Tool</div>
+      <h1>PDF → Ảnh full A4 → ZIP</h1>
+      <p>Lấy toàn bộ nội dung trang PDF, giữ nguyên tỷ lệ A4, phân loại CPT / OP / JOB và xử lý quấn chiếu phù hợp gói Free của Render.</p>
+    </section>
+
+    <section class="upload-card">
+      <div class="card-title-row">
+        <h2>Tải đơn PDF</h2>
+        <span class="limit">Tối đa {{ max_files }} file</span>
+      </div>
+
+      <label for="files" class="dropzone" id="dropzone">
+        <input id="files" type="file" accept="application/pdf" multiple>
+        <div class="dropzone-content">
+          <div class="icon">⬆️</div>
+          <strong>Chạm để chọn file PDF</strong>
+          <span>Hỗ trợ kéo thả · full A4 · tối đa {{ max_files }} đơn</span>
+        </div>
+      </label>
+
+      <div id="fileList" class="file-list"></div>
+
+      <button id="processBtn" class="primary-btn">Bắt đầu xử lý</button>
+
+      <div id="progressWrap" class="progress-wrap hidden">
+        <div class="progress-meta">
+          <span id="progressText">Đang xử lý...</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progressBar"></div>
+        </div>
+        <small>Hệ thống chạy theo từng nhóm nhỏ để giảm tải bộ nhớ trên Render Free.</small>
+      </div>
+    </section>
+
+    <section id="resultCard" class="result-card hidden"></section>
+  </main>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
